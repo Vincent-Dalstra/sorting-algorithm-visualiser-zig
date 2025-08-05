@@ -13,6 +13,7 @@ const Block = types.Block;
 const bubbleSort = @import("bubbleSort.zig").bubbleSort;
 const selectionSort = @import("selectionSort.zig").selectionSort;
 const insertionSort = @import("insertionSort.zig").insertionSort;
+const gnomeSort = @import("gnomeSort.zig").gnomeSort;
 
 //------------------------------------------------------------------------------------
 // Types
@@ -64,6 +65,17 @@ pub fn main() anyerror!void {
 
     // Main game loop
     while (!rl.windowShouldClose()) { // Detect window close button or ESC key
+        initArray();
+
+        gnomeSort(
+            &length,
+            &compare,
+            &swap,
+            &markSorted,
+        );
+
+        _ = checkWork();
+
         initArray();
 
         insertionSort(
