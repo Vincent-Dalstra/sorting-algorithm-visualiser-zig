@@ -10,6 +10,8 @@ const rl = @import("raylib");
 const types = @import("types.zig");
 const Block = types.Block;
 
+const bubbleSort = @import("bubbleSort.zig").bubbleSort;
+
 //------------------------------------------------------------------------------------
 // Types
 //-----------------------------------------------------------------------------------
@@ -57,6 +59,13 @@ pub fn main() anyerror!void {
     //--------------------------------------------------------------------------------------
 
     initArray();
+
+    bubbleSort(
+        &length,
+        &compare,
+        &swap,
+        &markSorted,
+    );
 
     // Main game loop
     while (!rl.windowShouldClose()) { // Detect window close button or ESC key
