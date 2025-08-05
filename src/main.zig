@@ -12,6 +12,7 @@ const Block = types.Block;
 
 const bubbleSort = @import("bubbleSort.zig").bubbleSort;
 const selectionSort = @import("selectionSort.zig").selectionSort;
+const insertionSort = @import("insertionSort.zig").insertionSort;
 
 //------------------------------------------------------------------------------------
 // Types
@@ -65,13 +66,23 @@ pub fn main() anyerror!void {
     while (!rl.windowShouldClose()) { // Detect window close button or ESC key
         initArray();
 
-        selectionSort(
+        insertionSort(
             &length,
             &compare,
             &swap,
             &markSorted,
         );
 
+        _ = checkWork();
+
+        initArray();
+
+        selectionSort(
+            &length,
+            &compare,
+            &swap,
+            &markSorted,
+        );
         _ = checkWork();
 
         initArray();

@@ -1,0 +1,33 @@
+//
+//
+//
+
+const std = @import("std");
+
+pub fn insertionSort(
+    lengthFn: *const fn () usize,
+    compareFn: *const fn (usize, usize) std.math.Order,
+    swapFn: *const fn (usize, usize) void,
+    markSortedFn: *const fn (usize) void,
+) void {
+    const length = lengthFn();
+
+    for (0..length) |sorted| {
+        const next = sorted;
+
+        for (0..next) |position| {
+            const order = compareFn(next, position);
+            if (order == .lt) {
+                for (position..(next)) |i| {
+                    swapFn(i, next);
+                }
+
+                break;
+            }
+        }
+    }
+
+    for (0..length) |i| {
+        markSortedFn(i);
+    }
+}
