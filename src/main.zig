@@ -11,6 +11,7 @@ const types = @import("types.zig");
 const Block = types.Block;
 
 const bubbleSort = @import("bubbleSort.zig").bubbleSort;
+const selectionSort = @import("selectionSort.zig").selectionSort;
 
 //------------------------------------------------------------------------------------
 // Types
@@ -29,7 +30,9 @@ const COMPARISON_COLOR: rl.Color = .blue;
 const SWAP_COLOR: rl.Color = .red;
 const SORTED_COLOR: rl.Color = .green;
 
-const NUM_BLOCKS = 100;
+const FRAMES_PER_SECOND = 120;
+const NUM_BLOCKS = 20;
+// const NUM_BLOCKS = 100;
 
 //------------------------------------------------------------------------------------
 // Global Variables Declaration
@@ -42,7 +45,7 @@ var frame: u64 = 0;
 var comparisons: u64 = 0;
 var swaps: u64 = 0;
 
-var blocks: [100]Block = undefined;
+var blocks: [NUM_BLOCKS]Block = undefined;
 
 //------------------------------------------------------------------------------------
 // Program main entry point
@@ -55,33 +58,32 @@ pub fn main() anyerror!void {
     rl.initWindow(@intCast(screenWidth), @intCast(screenHeight), "Comparison sorting algorithms");
     defer rl.closeWindow(); // Close window and OpenGL context
 
-    rl.setTargetFPS(120); // Set our game to run at 60 frames-per-second
+    rl.setTargetFPS(FRAMES_PER_SECOND); // Set our game to run at 60 frames-per-second
     //--------------------------------------------------------------------------------------
-
-    initArray();
-
-    bubbleSort(
-        &length,
-        &compare,
-        &swap,
-        &markSorted,
-    );
 
     // Main game loop
     while (!rl.windowShouldClose()) { // Detect window close button or ESC key
-        // Update
-        //----------------------------------------------------------------------------------
-        // TODO: Update your variables here
-        //----------------------------------------------------------------------------------
+        initArray();
 
-        // Draw
-        //----------------------------------------------------------------------------------
+        selectionSort(
+            &length,
+            &compare,
+            &swap,
+            &markSorted,
+        );
+
+        _ = checkWork();
 
         initArray();
-        drawFrame();
 
-        rl.drawText("Congrats! You created your first window!", 190, 200, 20, .light_gray);
-        //----------------------------------------------------------------------------------
+        bubbleSort(
+            &length,
+            &compare,
+            &swap,
+            &markSorted,
+        );
+
+        _ = checkWork();
     }
 }
 
@@ -97,11 +99,6 @@ fn initArray() void {
 
     const IndexType = u32; // See explanation in std.Random.shuffleIndex
     std.Random.DefaultPrng.random(&prng).shuffleWithIndex(Block, &blocks, IndexType);
-
-    // Debug
-    for (blocks) |block| {
-        std.debug.print("{}\n", .{block.key});
-    }
 
     return;
 }
@@ -157,6 +154,14 @@ fn length() usize {
 }
 
 fn checkWork() bool {
+
+    // Delay for a second or two
+    const delaySeconds = 2;
+    const delayFrames = delaySeconds * FRAMES_PER_SECOND;
+    for (0..delayFrames) |_| {
+        drawFrame();
+    }
+
     var prevBlock: Block = blocks[0];
     for (blocks[1..]) |block| {
         if (block.key < prevBlock.key) {
@@ -173,12 +178,15 @@ fn drawFrame() void {
 
     rl.clearBackground(BACKGROUND_COLOR);
 
-    for (blocks, 0..) |block, i| {
-        const blockWidth = screenWidth / NUM_BLOCKS;
-        const blockHeight = block.key * (screenHeight / NUM_BLOCKS);
+    const fscreenWidth: f32 = @floatFromInt(screenWidth);
+    const fscreenHeight: f32 = @floatFromInt(screenHeight);
 
-        const x = i * blockWidth;
-        const y = screenHeight - blockHeight;
+    for (blocks, 0..) |block, i| {
+        const blockWidth = fscreenWidth / NUM_BLOCKS;
+        const blockHeight = @as(f32, @floatFromInt(block.key)) * (fscreenHeight / NUM_BLOCKS);
+
+        const x: f32 = @as(f32, @floatFromInt(i)) * blockWidth;
+        const y: f32 = fscreenHeight - blockHeight;
 
         const color = switch (block.state) {
             .unsorted => BLOCK_COLOR,
@@ -186,7 +194,7 @@ fn drawFrame() void {
             .compare => COMPARISON_COLOR,
             .swap => SWAP_COLOR,
         };
-        rl.drawRectangle(@intCast(x), @intCast(y), @intCast(blockWidth), @intCast(blockHeight), color);
-        rl.drawRectangleLines(@intCast(x), @intCast(y), @intCast(blockWidth), @intCast(blockHeight), .black);
+        rl.drawRectangle(@intFromFloat(x), @intFromFloat(y), @intFromFloat(blockWidth), @intFromFloat(blockHeight), color);
+        rl.drawRectangleLines(@intFromFloat(x), @intFromFloat(y), @intFromFloat(blockWidth), @intFromFloat(blockHeight), .black);
     }
 }
