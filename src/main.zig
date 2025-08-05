@@ -33,7 +33,7 @@ const SWAP_COLOR: rl.Color = .red;
 const SORTED_COLOR: rl.Color = .green;
 
 const FRAMES_PER_SECOND = 120;
-const NUM_BLOCKS = 20;
+const NUM_BLOCKS = 50;
 // const NUM_BLOCKS = 100;
 
 //------------------------------------------------------------------------------------
@@ -44,8 +44,8 @@ var screenWidth: u32 = 800 * SCALE;
 var screenHeight: u32 = 450 * SCALE;
 
 var frame: u64 = 0;
-var comparisons: u64 = 0;
-var swaps: u64 = 0;
+var comparisons: u64 = undefined;
+var swaps: u64 = undefined;
 
 var blocks: [NUM_BLOCKS]Block = undefined;
 
@@ -112,12 +112,16 @@ pub fn main() anyerror!void {
 
 fn initArray() void {
     // Initialise values;
+    comparisons = 0;
+    swaps = 0;
+
+    // Even distribution of block keys, all unique
     for (&blocks, 1..) |*block, i| {
         block.key = @intCast(i);
         block.state = .unsorted;
     }
 
-    // Randomise order
+    // Randomise block order
     var prng = std.Random.DefaultPrng.init(1337);
 
     const IndexType = u32; // See explanation in std.Random.shuffleIndex
@@ -138,6 +142,8 @@ fn clearTempStates() void {
 fn compare(a: usize, b: usize) std.math.Order {
     clearTempStates();
 
+    comparisons += 1;
+
     blocks[a].state = .compare;
     blocks[b].state = .compare;
 
@@ -156,6 +162,8 @@ fn compare(a: usize, b: usize) std.math.Order {
 
 fn swap(a: usize, b: usize) void {
     clearTempStates();
+
+    swaps += 1;
 
     blocks[a].state = .swap;
     blocks[b].state = .swap;
@@ -198,6 +206,7 @@ fn checkWork() bool {
 fn drawFrame() void {
     rl.beginDrawing();
     defer rl.endDrawing();
+    defer frame += 1;
 
     rl.clearBackground(BACKGROUND_COLOR);
 
@@ -219,5 +228,41 @@ fn drawFrame() void {
         };
         rl.drawRectangle(@intFromFloat(x), @intFromFloat(y), @intFromFloat(blockWidth), @intFromFloat(blockHeight), color);
         rl.drawRectangleLines(@intFromFloat(x), @intFromFloat(y), @intFromFloat(blockWidth), @intFromFloat(blockHeight), .black);
+
+        drawScore();
     }
+}
+
+fn drawScore() void {
+    rl.drawText(
+        rl.textFormat("COMP: %4i", .{comparisons}),
+        (10 * SCALE),
+        (10 * SCALE),
+        (20 * SCALE),
+        .ray_white,
+    );
+
+    rl.drawText(
+        rl.textFormat("SWAP: %4i", .{swaps}),
+        (10 * SCALE),
+        (30 * SCALE),
+        (20 * SCALE),
+        .ray_white,
+    );
+
+    rl.drawText(
+        rl.textFormat("BLOCKS: %4i", .{@as(u32, NUM_BLOCKS)}),
+        (160 * SCALE),
+        (10 * SCALE),
+        (20 * SCALE),
+        .ray_white,
+    );
+
+    rl.drawText(
+        rl.textFormat("FRATE: %4i", .{@as(u32, FRAMES_PER_SECOND)}),
+        (160 * SCALE),
+        (30 * SCALE),
+        (20 * SCALE),
+        .ray_white,
+    );
 }
