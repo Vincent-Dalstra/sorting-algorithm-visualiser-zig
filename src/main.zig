@@ -18,12 +18,12 @@ const Block = types.Block;
 // Settings
 //------------------------------------------------------------------------------------
 
-const SCALE: comptime_int = 1;
+const SCALE: comptime_int = 2;
 
-const BACKGROUND_COLOR: rl.Color = .light_gray;
+const BACKGROUND_COLOR: rl.Color = .black;
 
-const BLOCK_COLOR: rl.Color = .gray;
-const COMPARISON_COLOR: rl.Color = .yellow;
+const BLOCK_COLOR: rl.Color = .ray_white;
+const COMPARISON_COLOR: rl.Color = .blue;
 const SWAP_COLOR: rl.Color = .red;
 const SORTED_COLOR: rl.Color = .green;
 
@@ -36,6 +36,7 @@ const NUM_BLOCKS = 100;
 var screenWidth: u32 = 800 * SCALE;
 var screenHeight: u32 = 450 * SCALE;
 
+var frame: u64 = 0;
 var comparisons: u64 = 0;
 var swaps: u64 = 0;
 
@@ -52,7 +53,7 @@ pub fn main() anyerror!void {
     rl.initWindow(@intCast(screenWidth), @intCast(screenHeight), "Comparison sorting algorithms");
     defer rl.closeWindow(); // Close window and OpenGL context
 
-    rl.setTargetFPS(60); // Set our game to run at 60 frames-per-second
+    rl.setTargetFPS(120); // Set our game to run at 60 frames-per-second
     //--------------------------------------------------------------------------------------
 
     initArray();
@@ -66,10 +67,9 @@ pub fn main() anyerror!void {
 
         // Draw
         //----------------------------------------------------------------------------------
-        rl.beginDrawing();
-        defer rl.endDrawing();
 
-        rl.clearBackground(.white);
+        initArray();
+        drawFrame();
 
         rl.drawText("Congrats! You created your first window!", 190, 200, 20, .light_gray);
         //----------------------------------------------------------------------------------
@@ -78,7 +78,7 @@ pub fn main() anyerror!void {
 
 fn initArray() void {
     // Initialise values;
-    for (&blocks, 0..) |*block, i| {
+    for (&blocks, 1..) |*block, i| {
         block.key = @intCast(i);
         block.state = .unsorted;
     }
@@ -95,4 +95,89 @@ fn initArray() void {
     }
 
     return;
+}
+
+fn clearTempStates() void {
+    for (&blocks) |*block| {
+        if (block.state == .compare or block.state == .swap) {
+            block.state = .unsorted;
+        }
+    }
+}
+
+// Compare elements at indexes
+fn compare(a: usize, b: usize) std.math.Order {
+    clearTempStates();
+
+    blocks[a].state = .compare;
+    blocks[b].state = .compare;
+
+    drawFrame();
+
+    if (blocks[a].key == blocks[b].key) {
+        return .eq;
+    } else if (blocks[a].key < blocks[b].key) {
+        return .lt;
+    } else if (blocks[a].key > blocks[b].key) {
+        return .gt;
+    } else {
+        unreachable;
+    }
+}
+
+fn swap(a: usize, b: usize) void {
+    clearTempStates();
+
+    blocks[a].state = .swap;
+    blocks[b].state = .swap;
+
+    const temp = blocks[a];
+    blocks[a] = blocks[b];
+    blocks[b] = temp;
+
+    // Draw after they're swapped. Looks better?
+    drawFrame();
+}
+
+fn markSorted(index: usize) void {
+    blocks[index].state = .sorted;
+}
+
+fn length() usize {
+    return blocks.len;
+}
+
+fn checkWork() bool {
+    var prevBlock: Block = blocks[0];
+    for (blocks[1..]) |block| {
+        if (block.key < prevBlock.key) {
+            return false;
+        }
+        prevBlock = block;
+    }
+    return true;
+}
+
+fn drawFrame() void {
+    rl.beginDrawing();
+    defer rl.endDrawing();
+
+    rl.clearBackground(BACKGROUND_COLOR);
+
+    for (blocks, 0..) |block, i| {
+        const blockWidth = screenWidth / NUM_BLOCKS;
+        const blockHeight = block.key * (screenHeight / NUM_BLOCKS);
+
+        const x = i * blockWidth;
+        const y = screenHeight - blockHeight;
+
+        const color = switch (block.state) {
+            .unsorted => BLOCK_COLOR,
+            .sorted => SORTED_COLOR,
+            .compare => COMPARISON_COLOR,
+            .swap => SWAP_COLOR,
+        };
+        rl.drawRectangle(@intCast(x), @intCast(y), @intCast(blockWidth), @intCast(blockHeight), color);
+        rl.drawRectangleLines(@intCast(x), @intCast(y), @intCast(blockWidth), @intCast(blockHeight), .black);
+    }
 }

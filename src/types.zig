@@ -11,6 +11,8 @@ const rl = @import("raylib");
 // Types
 //------------------------------------------------------------------------------------
 
+const KeyType = u32;
+
 const BlockError = error{
     MoveSortedBlock,
 };
@@ -23,7 +25,7 @@ const BlockState = enum {
 };
 
 pub const Block = struct {
-    key: u32,
+    key: KeyType,
     //    stableKey: u32,
 
     state: BlockState,
@@ -58,6 +60,6 @@ pub const Block = struct {
         return rawCompare(a, b);
     }
     pub fn rawCompare(a: Block, b: Block) std.math.Order {
-        return a.sortKey.order(b);
+        return a.key.order(b);
     }
 };
