@@ -1,0 +1,60 @@
+//
+//
+//
+
+const std = @import("std");
+
+const bubbleSort = @import("bubbleSort.zig").bubbleSort;
+
+pub fn combSort(
+    lengthFn: *const fn () usize,
+    compareFn: *const fn (usize, usize) std.math.Order,
+    swapFn: *const fn (usize, usize) void,
+    markSortedFn: *const fn (usize) void,
+) void {
+    const length = lengthFn();
+
+    var gapSize = length;
+    var sorted = false;
+
+    while (gapSize > 1) {
+        gapSize = updateGapValue(gapSize);
+        if (gapSize <= 1) break;
+
+        for (0..(length - gapSize)) |i| {
+            const order = compareFn(i, (i + gapSize));
+
+            if (order == .gt) {
+                swapFn(i, (i + gapSize));
+                sorted = false;
+            }
+        }
+    }
+
+    // Finish with bubbleSort
+    bubbleSort(
+        lengthFn,
+        compareFn,
+        swapFn,
+        markSortedFn,
+    );
+
+    return;
+}
+
+const shrink_ratio = 1.3;
+
+fn updateGapValue(oldGap: usize) usize {
+    var newGap: usize = oldGap;
+
+    newGap *= 3;
+    newGap /= 4;
+
+    if (newGap <= 1) {
+        return 1;
+    } else if (newGap == 9 or newGap == 10) {
+        return 11;
+    } else {
+        return newGap;
+    }
+}
