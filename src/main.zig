@@ -66,46 +66,19 @@ pub fn main() anyerror!void {
     // Main game loop
     while (!rl.windowShouldClose()) { // Detect window close button or ESC key
         initArray();
-
-        gnomeSort(
-            &length,
-            &compare,
-            &swap,
-            &markSorted,
-        );
-
+        insertionSort(&length, &compare, &swap, &markSorted);
         _ = checkWork();
 
         initArray();
-
-        insertionSort(
-            &length,
-            &compare,
-            &swap,
-            &markSorted,
-        );
-
+        selectionSort(&length, &compare, &swap, &markSorted);
         _ = checkWork();
 
         initArray();
-
-        selectionSort(
-            &length,
-            &compare,
-            &swap,
-            &markSorted,
-        );
+        bubbleSort(&length, &compare, &swap, &markSorted);
         _ = checkWork();
 
         initArray();
-
-        bubbleSort(
-            &length,
-            &compare,
-            &swap,
-            &markSorted,
-        );
-
+        gnomeSort(&length, &compare, &swap, &markSorted);
         _ = checkWork();
     }
 }
