@@ -14,10 +14,15 @@ const bubbleSort = @import("bubbleSort.zig").bubbleSort;
 const selectionSort = @import("selectionSort.zig").selectionSort;
 const insertionSort = @import("insertionSort.zig").insertionSort;
 const gnomeSort = @import("gnomeSort.zig").gnomeSort;
+const slowSort = @import("slowSort.zig").slowSort;
 
 //------------------------------------------------------------------------------------
 // Types
 //-----------------------------------------------------------------------------------
+
+const CheckWorkError = error{
+    notInOrder,
+};
 
 //------------------------------------------------------------------------------------
 // Settings
@@ -66,20 +71,24 @@ pub fn main() anyerror!void {
     // Main game loop
     while (!rl.windowShouldClose()) { // Detect window close button or ESC key
         initArray();
+        slowSort(&length, &compare, &swap, &markSorted);
+        try checkWork();
+
+        initArray();
         insertionSort(&length, &compare, &swap, &markSorted);
-        _ = checkWork();
+        try checkWork();
 
         initArray();
         selectionSort(&length, &compare, &swap, &markSorted);
-        _ = checkWork();
+        try checkWork();
 
         initArray();
         bubbleSort(&length, &compare, &swap, &markSorted);
-        _ = checkWork();
+        try checkWork();
 
         initArray();
         gnomeSort(&length, &compare, &swap, &markSorted);
-        _ = checkWork();
+        try checkWork();
     }
 }
 
@@ -157,7 +166,7 @@ fn length() usize {
     return blocks.len;
 }
 
-fn checkWork() bool {
+fn checkWork() CheckWorkError!void {
 
     // Delay for a second or two
     const delaySeconds = 2;
@@ -169,11 +178,11 @@ fn checkWork() bool {
     var prevBlock: Block = blocks[0];
     for (blocks[1..]) |block| {
         if (block.key < prevBlock.key) {
-            return false;
+            return CheckWorkError.notInOrder;
         }
         prevBlock = block;
     }
-    return true;
+    return;
 }
 
 fn drawFrame() void {
