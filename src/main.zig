@@ -79,7 +79,7 @@ pub fn main() anyerror!void {
         try checkWork();
 
         initArray();
-        slowSort(&length, &compare, &swap, &markSorted);
+        bubbleSort(&length, &compare, &swap, &markSorted);
         try checkWork();
 
         initArray();
@@ -91,11 +91,11 @@ pub fn main() anyerror!void {
         try checkWork();
 
         initArray();
-        bubbleSort(&length, &compare, &swap, &markSorted);
+        gnomeSort(&length, &compare, &swap, &markSorted);
         try checkWork();
 
         initArray();
-        gnomeSort(&length, &compare, &swap, &markSorted);
+        slowSort(&length, &compare, &swap, &markSorted);
         try checkWork();
     }
 }
