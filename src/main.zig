@@ -15,6 +15,7 @@ const selectionSort = @import("selectionSort.zig").selectionSort;
 const insertionSort = @import("insertionSort.zig").insertionSort;
 const gnomeSort = @import("gnomeSort.zig").gnomeSort;
 const combSort = @import("combSort.zig").combSort;
+const heapSort = @import("heapSort.zig").heapSort;
 
 // Joke algorithms
 const slowSort = @import("slowSort.zig").slowSort;
@@ -73,6 +74,9 @@ pub fn main() anyerror!void {
 
     // Main game loop
     while (!rl.windowShouldClose()) { // Detect window close button or ESC key
+        initArray();
+        heapSort(&length, &compare, &swap, &markSorted);
+        try checkWork();
 
         initArray();
         combSort(&length, &compare, &swap, &markSorted);
