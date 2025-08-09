@@ -14,14 +14,25 @@ pub fn bubbleSort(
 
     for (0..length) |sorted| {
         const unsorted = length - sorted;
+
+        var swaps: usize = 0;
+
         for (0..(unsorted - 1)) |i| {
             const order = compareFn(i, i + 1);
 
             if (order == .gt) {
                 swapFn(i, i + 1);
+                swaps += 1;
             }
         }
 
         markSortedFn(unsorted - 1);
+
+        if (0 == swaps) {
+            for (0..unsorted) |i| {
+                markSortedFn(i);
+            }
+            break;
+        }
     }
 }
