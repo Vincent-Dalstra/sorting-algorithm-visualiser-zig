@@ -41,11 +41,14 @@ fn recurse(
     recurse(ctx, start, middle); // Sort first half
     recurse(ctx, middle, end); // Sort second half
 
+    // The smallest element will now be at the beginning of one of the two lists
     const order = ctx.compareFn(start, middle);
 
+    // Put the smallest element at the start
     if (order == .gt) {
         ctx.swapFn(start, middle);
     }
 
+    // Sort the remainder
     return recurse(ctx, (start + 1), end);
 }

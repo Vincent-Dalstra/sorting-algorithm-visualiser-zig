@@ -47,6 +47,8 @@ const shrink_ratio = 1.3;
 fn updateGapValue(oldGap: usize) usize {
     var newGap: usize = oldGap;
 
+    // Apparently, the optimal factor is 1.3
+    // 1.3333 is pretty close, and means the division is a power of 2
     newGap *= 3;
     newGap /= 4;
 

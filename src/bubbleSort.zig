@@ -28,6 +28,7 @@ pub fn bubbleSort(
 
         markSortedFn(unsorted - 1);
 
+        // Detect already-sorted list and end early
         if (0 == swaps) {
             for (0..unsorted) |i| {
                 markSortedFn(i);
