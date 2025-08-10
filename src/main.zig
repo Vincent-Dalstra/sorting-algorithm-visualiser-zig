@@ -66,6 +66,12 @@ pub fn main() anyerror!void {
     // Initialization
     //--------------------------------------------------------------------------------------
 
+    rl.setConfigFlags(.{
+        .msaa_4x_hint = true,
+        .vsync_hint = true,
+        .window_resizable = true,
+    });
+
     rl.initWindow(@intCast(screenWidth), @intCast(screenHeight), "Comparison sorting algorithms");
     defer rl.closeWindow(); // Close window and OpenGL context
 
@@ -198,6 +204,11 @@ fn checkWork() CheckWorkError!void {
 }
 
 fn drawFrame() void {
+
+    // Update screen size when user adjust it
+    screenHeight = @intCast(rl.getScreenHeight());
+    screenWidth = @intCast(rl.getScreenWidth());
+
     rl.beginDrawing();
     defer rl.endDrawing();
     defer frame += 1;
