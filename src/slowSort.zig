@@ -8,9 +8,16 @@ const std = @import("std");
 const types = @import("types.zig");
 
 pub const table: types.SortingAlgorithm = .{
-    .name = "slowSort",
-    .stable = false,
     .sort = slowSort,
+    .properties = .{
+        .stable = false,
+    },
+    .info = .{
+        .name = "slowSort",
+        .min = "n^(log((n)/(2+e))",
+        .avg = "n^(log((n)/(2+e))",
+        .max = "n^(log((n)/(2+e))",
+    },
 };
 
 pub fn slowSort(

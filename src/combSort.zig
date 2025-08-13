@@ -10,9 +10,16 @@ const types = @import("types.zig");
 const bubbleSort = @import("bubbleSort.zig").bubbleSort;
 
 pub const table: types.SortingAlgorithm = .{
-    .name = "combSort",
-    .stable = false,
     .sort = combSort,
+    .properties = .{
+        .stable = false,
+    },
+    .info = .{
+        .name = "combSort",
+        .min = "n*log(n)",
+        .avg = "n^2",
+        .max = "n^2",
+    },
 };
 
 pub fn combSort(

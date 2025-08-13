@@ -38,9 +38,19 @@ const SortingFunction: type = *const fn (
     markSortedFn: *const fn (usize) void,
 ) void;
 
-pub const SortingAlgorithm = struct {
-    name: [:0]const u8,
+pub const algorithmProperties = struct {
     stable: bool,
+};
 
+pub const algorithmInfo = struct {
+    name: [:0]const u8,
+    min: [:0]const u8 = "",
+    avg: [:0]const u8 = "",
+    max: [:0]const u8 = "",
+};
+
+pub const SortingAlgorithm = struct {
     sort: SortingFunction,
+    properties: algorithmProperties,
+    info: algorithmInfo,
 };

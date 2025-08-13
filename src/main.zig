@@ -268,11 +268,76 @@ fn drawScore() void {
         .ray_white,
     );
 
-    rl.drawText(
-        rl.textFormat(currentAlgorithm.name, .{@as(u32, FRAMES_PER_SECOND)}),
-        (10 * SCALE),
-        (50 * SCALE),
-        (20 * SCALE),
-        .ray_white,
-    );
+    {
+        rl.drawText(
+            rl.textFormat(currentAlgorithm.info.name, .{}),
+            (10 * SCALE),
+            (50 * SCALE),
+            (20 * SCALE),
+            .ray_white,
+        );
+    }
+
+    {
+        const target = currentAlgorithm.info.min;
+
+        var buf: [256]u8 = undefined;
+        var i: usize = 0;
+        for (target) |c| {
+            buf[i] = c;
+            i += 1;
+        }
+
+        buf[i] = 0;
+
+        rl.drawText(
+            rl.textFormat("min: %s", .{&buf}),
+            (10 * SCALE),
+            (70 * SCALE),
+            (20 * SCALE),
+            .ray_white,
+        );
+    }
+
+    {
+        const target = currentAlgorithm.info.avg;
+
+        var buf: [256]u8 = undefined;
+        var i: usize = 0;
+        for (target) |c| {
+            buf[i] = c;
+            i += 1;
+        }
+
+        buf[i] = 0;
+
+        rl.drawText(
+            rl.textFormat("avg: %s", .{&buf}),
+            (10 * SCALE),
+            (90 * SCALE),
+            (20 * SCALE),
+            .ray_white,
+        );
+    }
+
+    {
+        const target = currentAlgorithm.info.max;
+
+        var buf: [256]u8 = undefined;
+        var i: usize = 0;
+        for (target) |c| {
+            buf[i] = c;
+            i += 1;
+        }
+
+        buf[i] = 0;
+
+        rl.drawText(
+            rl.textFormat("max: %s", .{&buf}),
+            (10 * SCALE),
+            (110 * SCALE),
+            (20 * SCALE),
+            .ray_white,
+        );
+    }
 }

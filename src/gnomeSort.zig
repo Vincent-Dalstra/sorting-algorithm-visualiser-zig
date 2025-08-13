@@ -8,9 +8,16 @@ const std = @import("std");
 const types = @import("types.zig");
 
 pub const table: types.SortingAlgorithm = .{
-    .name = "gnomeSort",
-    .stable = false,
     .sort = gnomeSort,
+    .properties = .{
+        .stable = true,
+    },
+    .info = .{
+        .name = "gnomeSort",
+        .min = "n",
+        .avg = "n^2",
+        .max = "n^2",
+    },
 };
 
 pub fn gnomeSort(

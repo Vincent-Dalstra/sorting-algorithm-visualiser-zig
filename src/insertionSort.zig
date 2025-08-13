@@ -8,9 +8,16 @@ const std = @import("std");
 const types = @import("types.zig");
 
 pub const table: types.SortingAlgorithm = .{
-    .name = "insertionSort",
-    .stable = false,
     .sort = insertionSort,
+    .properties = .{
+        .stable = true,
+    },
+    .info = .{
+        .name = "insertionSort",
+        .min = "n",
+        .avg = "n^2",
+        .max = "n^2",
+    },
 };
 
 pub fn insertionSort(
