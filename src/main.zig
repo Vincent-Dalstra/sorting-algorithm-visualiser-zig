@@ -71,6 +71,8 @@ var swaps: u64 = undefined;
 
 var blocks: [NUM_BLOCKS]Block = undefined;
 
+var currentAlgorithm: types.SortingAlgorithm = undefined;
+
 //------------------------------------------------------------------------------------
 // Program main entry point
 //------------------------------------------------------------------------------------
@@ -96,6 +98,8 @@ pub fn main() anyerror!void {
 
         // Hey look, array concatenation operator coming in handy!
         for (algorithms ++ jokeAlgorithms) |algorithm| {
+            currentAlgorithm = algorithm;
+
             initArray();
             algorithm.sort(&length, &compare, &swap, &markSorted);
             try checkWork();
@@ -260,6 +264,14 @@ fn drawScore() void {
         rl.textFormat("FRATE: %4i", .{@as(u32, FRAMES_PER_SECOND)}),
         (160 * SCALE),
         (30 * SCALE),
+        (20 * SCALE),
+        .ray_white,
+    );
+
+    rl.drawText(
+        rl.textFormat(currentAlgorithm.name, .{@as(u32, FRAMES_PER_SECOND)}),
+        (10 * SCALE),
+        (50 * SCALE),
         (20 * SCALE),
         .ray_white,
     );
