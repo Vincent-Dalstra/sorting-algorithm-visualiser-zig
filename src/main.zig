@@ -10,15 +10,28 @@ const rl = @import("raylib");
 const types = @import("types.zig");
 const Block = types.Block;
 
-const bubbleSort = @import("bubbleSort.zig").bubbleSort;
-const selectionSort = @import("selectionSort.zig").selectionSort;
-const insertionSort = @import("insertionSort.zig").insertionSort;
-const gnomeSort = @import("gnomeSort.zig").gnomeSort;
-const combSort = @import("combSort.zig").combSort;
-const heapSort = @import("heapSort.zig").heapSort;
+const bubbleSort = @import("bubbleSort.zig").table;
+const selectionSort = @import("selectionSort.zig").table;
+const insertionSort = @import("insertionSort.zig").table;
+const gnomeSort = @import("gnomeSort.zig").table;
+const combSort = @import("combSort.zig").table;
+const heapSort = @import("heapSort.zig").table;
+
+const algorithms: [6]types.SortingAlgorithm = .{
+    heapSort,
+    combSort,
+    bubbleSort,
+    insertionSort,
+    selectionSort,
+    gnomeSort,
+};
 
 // Joke algorithms
-const slowSort = @import("slowSort.zig").slowSort;
+const slowSort = @import("slowSort.zig").table;
+
+const jokeAlgorithms: [1]types.SortingAlgorithm = .{
+    slowSort,
+};
 
 //------------------------------------------------------------------------------------
 // Types
@@ -80,33 +93,18 @@ pub fn main() anyerror!void {
 
     // Main game loop
     while (!rl.windowShouldClose()) { // Detect window close button or ESC key
-        initArray();
-        heapSort(&length, &compare, &swap, &markSorted);
-        try checkWork();
 
-        initArray();
-        combSort(&length, &compare, &swap, &markSorted);
-        try checkWork();
+        for (algorithms) |algorithm| {
+            initArray();
+            algorithm.sort(&length, &compare, &swap, &markSorted);
+            try checkWork();
+        }
 
-        initArray();
-        bubbleSort(&length, &compare, &swap, &markSorted);
-        try checkWork();
-
-        initArray();
-        insertionSort(&length, &compare, &swap, &markSorted);
-        try checkWork();
-
-        initArray();
-        selectionSort(&length, &compare, &swap, &markSorted);
-        try checkWork();
-
-        initArray();
-        gnomeSort(&length, &compare, &swap, &markSorted);
-        try checkWork();
-
-        initArray();
-        slowSort(&length, &compare, &swap, &markSorted);
-        try checkWork();
+        for (jokeAlgorithms) |algorithm| {
+            initArray();
+            algorithm.sort(&length, &compare, &swap, &markSorted);
+            try checkWork();
+        }
     }
 }
 

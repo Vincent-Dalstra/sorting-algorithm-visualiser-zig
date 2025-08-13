@@ -4,7 +4,16 @@
 
 const std = @import("std");
 
+// Local
+const types = @import("types.zig");
+
 const bubbleSort = @import("bubbleSort.zig").bubbleSort;
+
+pub const table: types.SortingAlgorithm = .{
+    .name = "combSort",
+    .stable = false,
+    .sort = combSort,
+};
 
 pub fn combSort(
     lengthFn: *const fn () usize,

@@ -4,6 +4,15 @@
 
 const std = @import("std");
 
+// Local
+const types = @import("types.zig");
+
+pub const table: types.SortingAlgorithm = .{
+    .name = "gnomeSort",
+    .stable = false,
+    .sort = gnomeSort,
+};
+
 pub fn gnomeSort(
     lengthFn: *const fn () usize,
     compareFn: *const fn (usize, usize) std.math.Order,

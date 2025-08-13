@@ -30,3 +30,17 @@ pub const Block = struct {
 
     state: BlockState,
 };
+
+const SortingFunction: type = *const fn (
+    lengthFn: *const fn () usize,
+    compareFn: *const fn (usize, usize) std.math.Order,
+    swapFn: *const fn (usize, usize) void,
+    markSortedFn: *const fn (usize) void,
+) void;
+
+pub const SortingAlgorithm = struct {
+    name: [:0]const u8,
+    stable: bool,
+
+    sort: SortingFunction,
+};

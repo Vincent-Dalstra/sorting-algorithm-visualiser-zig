@@ -4,7 +4,16 @@
 
 const std = @import("std");
 
-pub fn heapSort(
+// Local
+const types = @import("types.zig");
+
+pub const table: types.SortingAlgorithm = .{
+    .name = "heapSort",
+    .stable = false,
+    .sort = heapSort,
+};
+
+fn heapSort(
     lengthFn: *const fn () usize,
     compareFn: *const fn (usize, usize) std.math.Order,
     swapFn: *const fn (usize, usize) void,
