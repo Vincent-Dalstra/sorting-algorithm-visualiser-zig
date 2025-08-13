@@ -94,13 +94,8 @@ pub fn main() anyerror!void {
     // Main game loop
     while (!rl.windowShouldClose()) { // Detect window close button or ESC key
 
-        for (algorithms) |algorithm| {
-            initArray();
-            algorithm.sort(&length, &compare, &swap, &markSorted);
-            try checkWork();
-        }
-
-        for (jokeAlgorithms) |algorithm| {
+        // Hey look, array concatenation operator coming in handy!
+        for (algorithms ++ jokeAlgorithms) |algorithm| {
             initArray();
             algorithm.sort(&length, &compare, &swap, &markSorted);
             try checkWork();
